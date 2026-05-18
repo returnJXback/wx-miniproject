@@ -1,0 +1,77 @@
+<!--
+  ============================================
+  登录页 (pages/login/login.wxml)
+  ============================================
+  
+  微信小程序的 WXML 类似于网页的 HTML，是页面的结构文件。
+  
+  关键语法：
+  - <view>  相当于 <div>，是最常用的容器元素
+  - <text>  相当于 <span>，用于显示文字
+  - <button> 微信小程序按钮组件
+  - {{变量}}  数据绑定，显示 JS 中 data 的值
+  - bindtap="方法名"  绑定点击事件
+  - wx:if="{{条件}}"  条件渲染，类似 v-if
+  
+  CSS 类名对照：
+  - login-container: 整个页面的容器
+  - login-header: 顶部logo区域
+  - login-section: 登录按钮区域
+  - agreement: 协议勾选区域
+  - login-footer: 底部提示
+-->
+
+<view class="login-container">
+
+  <!-- ===== 顶部装饰区域：logo + 应用名 + slogan ===== -->
+  <view class="login-header">
+    <!-- logo圆形背景 -->
+    <view class="logo-circle">
+      <text class="logo-icon">💕</text>
+    </view>
+    <!-- 应用名称 -->
+    <text class="app-name">心动缘</text>
+    <!-- 宣传语 -->
+    <text class="app-slogan">遇见对的人，从这里开始</text>
+  </view>
+
+  <!-- ===== 登录区域：按钮 + 协议 ===== -->
+  <view class="login-section">
+    <view class="login-card card">
+      <!-- 
+        微信一键登录按钮
+        - bindtap="onLogin": 点击时调用 JS 中的 onLogin 方法
+        - disabled="{{loading}}": 登录中时按钮变灰，防止重复点击
+        - {{loading ? '登录中...' : '微信一键登录'}}: 根据状态切换按钮文字
+      -->
+      <button class="btn-primary login-btn" bindtap="onLogin" disabled="{{loading}}">
+        <text class="btn-icon">👤</text>
+        {{loading ? '登录中...' : '微信一键登录'}}
+      </button>
+    </view>
+
+    <!-- 
+      用户协议勾选区域
+      - checkbox-group: 一组复选框，bindchange 监听选中状态变化
+      - checkbox value="agree": 勾选后，e.detail.value 中会包含 "agree"
+    -->
+    <view class="agreement">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="agree" checked="{{agreed}}" color="#FF6B8A" />
+          <text class="agreement-text">我已阅读并同意</text>
+          <!-- 点击"用户协议"文字触发 showUserAgreement 方法 -->
+          <text class="link" bindtap="showUserAgreement">《用户协议》</text>
+          <text class="agreement-text">和</text>
+          <text class="link" bindtap="showPrivacyPolicy">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <!-- ===== 底部提示 ===== -->
+  <view class="login-footer">
+    <text class="footer-text">登录即代表你已满18周岁</text>
+  </view>
+
+</view>

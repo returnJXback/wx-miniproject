@@ -1,0 +1,126 @@
+/* 匹配页样式 (pages/match/match.wxss) */
+
+.match-container {
+  padding-bottom: 120rpx;
+}
+
+/* 标题栏 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 30rpx 10rpx;
+}
+
+.section-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-count {
+  font-size: 30rpx;
+  color: #999;
+}
+
+/* 匹配列表 */
+.match-list {
+  padding: 0 20rpx;
+}
+
+/* 匹配项 - 横向布局：头像 | 信息 | 聊天图标 */
+.match-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  margin: 12rpx 0;
+}
+
+/* 头像 */
+.match-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+/* 信息区域 */
+.match-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.match-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.match-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.match-age {
+  font-size: 26rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+
+.match-age.female {
+  background: #FFF0F3;
+  color: #FF6B8A;
+}
+
+.match-age.male {
+  background: #EBF5FF;
+  color: #4A9EF5;
+}
+
+.match-city {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 聊天图标 */
+.match-chat-icon {
+  font-size: 44rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 加载中 */
+.loading-state {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 30rpx;
+}

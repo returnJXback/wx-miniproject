@@ -1,0 +1,78 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{!profile}}" class="empty">
+    <text>暂无资料</text>
+  </view>
+
+  <view wx:else class="profile">
+    <!-- 头像 -->
+    <view class="avatar-wrap">
+      <image class="avatar" src="{{profile.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+    </view>
+
+    <!-- 昵称 -->
+    <view class="nickname">{{profile.nickName}}</view>
+
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="info-title">基本信息</view>
+      <view class="info-list">
+        <view class="info-item" wx:if="{{profile.age}}">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{profile.age}} 岁</text>
+        </view>
+        <view class="info-item" wx:if="{{profile.gender}}">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{profile.gender === 1 ? '男' : '女'}}</text>
+        </view>
+        <view class="info-item" wx:if="{{profile.city}}">
+          <text class="info-label">城市</text>
+          <text class="info-value">{{profile.city}}</text>
+        </view>
+        <view class="info-item" wx:if="{{profile.occupation}}">
+          <text class="info-label">职业</text>
+          <text class="info-value">{{profile.occupation}}</text>
+        </view>
+        <view class="info-item" wx:if="{{profile.height}}">
+          <text class="info-label">身高</text>
+          <text class="info-value">{{profile.height}} cm</text>
+        </view>
+        <view class="info-item" wx:if="{{profile.education}}">
+          <text class="info-label">学历</text>
+          <text class="info-value">{{profile.education}}</text>
+        </view>
+        <view class="info-item" wx:if="{{profile.income}}">
+          <text class="info-label">收入</text>
+          <text class="info-value">{{profile.income}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 兴趣标签 -->
+    <view class="info-section" wx:if="{{tags.length > 0}}">
+      <view class="info-title">兴趣标签</view>
+      <view class="tags">
+        <view class="tag" wx:for="{{tags}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 个人简介 -->
+    <view class="info-section" wx:if="{{profile.bio}}">
+      <view class="info-title">个人简介</view>
+      <view class="bio">{{profile.bio}}</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button wx:if="{{isOwn}}" class="btn btn-primary" bindtap="onEditProfile">
+        编辑资料
+      </button>
+      <button wx:else class="btn btn-like" bindtap="onLike" data-openid="{{profile.openid}}">
+        喜欢
+      </button>
+    </view>
+  </view>
+</view>

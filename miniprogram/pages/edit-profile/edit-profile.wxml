@@ -1,0 +1,137 @@
+<!--
+  ============================================
+  编辑资料页 (pages/edit-profile/edit-profile.wxml)
+  ============================================
+  
+  表单页面，用户编辑自己的个人信息。
+  
+  页面结构：
+  1. 基本信息区域（8个输入框）
+  2. 个人简介区域（多行文本框）
+  3. 兴趣标签选择区域
+  4. 保存按钮
+  
+  关键交互：
+  - bindinput: 输入时实时更新数据（通过 onFieldChange）
+  - data-field: 标识是哪个字段，方便 JS 动态更新
+  - 标签点击切换选中状态（onTagTap）
+-->
+
+<view class="container">
+
+  <!-- ===== 基本信息 ===== -->
+  <view class="section">
+    <view class="section-title">基本信息</view>
+
+    <!-- 
+      每个字段的通用结构：
+      <view class="field">
+        <view class="field-label">字段名</view>
+        <input 
+          class="field-input" 
+          data-field="字段key"           ← 对应 formData 中的 key
+          value="{{formData.字段key}}"    ← 双向绑定，显示当前值
+          placeholder="提示文字"
+          bindinput="onFieldChange"       ← 输入时触发更新
+        />
+      </view>
+    -->
+
+    <!-- 昵称 -->
+    <view class="field">
+      <view class="field-label">昵称</view>
+      <input class="field-input" data-field="nickName" value="{{formData.nickName}}"
+        placeholder="请输入昵称" bindinput="onFieldChange" />
+    </view>
+
+    <!-- 年龄（type="number" 弹出数字键盘） -->
+    <view class="field">
+      <view class="field-label">年龄</view>
+      <input class="field-input" type="number" data-field="age" value="{{formData.age}}"
+        placeholder="请输入年龄" bindinput="onFieldChange" />
+    </view>
+
+    <!-- 城市 -->
+    <view class="field">
+      <view class="field-label">城市</view>
+      <input class="field-input" data-field="city" value="{{formData.city}}"
+        placeholder="如：北京、上海、广州" bindinput="onFieldChange" />
+    </view>
+
+    <!-- 职业 -->
+    <view class="field">
+      <view class="field-label">职业</view>
+      <input class="field-input" data-field="occupation" value="{{formData.occupation}}"
+        placeholder="如：产品经理、设计师" bindinput="onFieldChange" />
+    </view>
+
+    <!-- 身高（type="number" 弹出数字键盘） -->
+    <view class="field">
+      <view class="field-label">身高（cm）</view>
+      <input class="field-input" type="number" data-field="height" value="{{formData.height}}"
+        placeholder="如：170" bindinput="onFieldChange" />
+    </view>
+
+    <!-- 学历 -->
+    <view class="field">
+      <view class="field-label">学历</view>
+      <input class="field-input" data-field="education" value="{{formData.education}}"
+        placeholder="如：本科、硕士" bindinput="onFieldChange" />
+    </view>
+
+    <!-- 收入 -->
+    <view class="field">
+      <view class="field-label">收入</view>
+      <input class="field-input" data-field="income" value="{{formData.income}}"
+        placeholder="如：15-20万/年" bindinput="onFieldChange" />
+    </view>
+  </view>
+
+  <!-- ===== 个人简介 ===== -->
+  <view class="section">
+    <view class="section-title">个人简介</view>
+    <!-- 
+      textarea 多行文本输入框
+      - maxlength="200": 最多输入200个字
+      - bio-count 显示当前字数
+    -->
+    <textarea class="bio-input" data-field="bio" value="{{formData.bio}}"
+      placeholder="介绍一下你自己..." maxlength="200" bindinput="onFieldChange" />
+    <!-- 字数统计 -->
+    <view class="bio-count">{{formData.bio.length || 0}}/200</view>
+  </view>
+
+  <!-- ===== 兴趣标签 ===== -->
+  <view class="section">
+    <view class="section-title">兴趣标签</view>
+    <view class="tag-list">
+      <!-- 
+        遍历所有可选标签
+        - wx:key="*this": 数组元素是字符串，用 *this 作为 key
+        - {{selectedTags.indexOf(item) > -1 ? 'tag-active' : ''}}: 
+          如果该标签在已选列表中，添加 tag-active 样式类（高亮）
+        - data-tag="{{item}}": 把标签文字传给点击事件
+        - bindtap="onTagTap": 点击时调用 onTagTap 切换选中状态
+      -->
+      <view
+        wx:for="{{tags}}"
+        wx:key="*this"
+        class="tag-item {{selectedTags.indexOf(item) > -1 ? 'tag-active' : ''}}"
+        data-tag="{{item}}"
+        bindtap="onTagTap"
+      >{{item}}</view>
+    </view>
+    <view class="tag-hint">点击选择或取消，已选 {{selectedTags.length}} 个</view>
+  </view>
+
+  <!-- ===== 保存按钮 ===== -->
+  <!-- 
+    {{saving ? 'btn-disabled' : ''}}: 保存中时添加禁用样式
+    wx:if / wx:else: 条件渲染，切换按钮文字
+  -->
+  <view class="save-btn {{saving ? 'btn-disabled' : ''}}" bindtap="onSave">
+    <text wx:if="{{saving}}">保存中...</text>
+    <text wx:else>保存资料</text>
+  </view>
+
+</view>

@@ -1,0 +1,144 @@
+/**
+ * ============================================
+ * 登录页样式 (pages/login/login.wxss)
+ * ============================================
+ * 
+ * WXSS 类似于网页的 CSS，用于控制页面的视觉外观。
+ * 
+ * 小程序特有的单位：
+ * - rpx: 响应式像素，1rpx ≈ 0.5px（在750px宽的屏幕上）
+ *   设计稿一般是750px宽，直接用设计稿的像素值作为rpx值即可
+ * - 例如：设计稿上 30px → 代码写 30rpx
+ * 
+ * 常用属性说明：
+ * - display: flex;  弹性布局，方便居中和对齐
+ * - flex-direction: column;  子元素纵向排列
+ * - align-items: center;  子元素横向居中
+ * - justify-content: center;  子元素纵向居中
+ */
+
+/* 登录页整体容器 - 全屏渐变背景 */
+.login-container {
+  min-height: 100vh;                    /* 占满整个屏幕高度 */
+  display: flex;
+  flex-direction: column;               /* 子元素纵向排列 */
+  align-items: center;                  /* 子元素横向居中 */
+  background: linear-gradient(180deg, #FFF0F3 0%, #FFFFFF 50%);  /* 从粉色渐变到白色 */
+  padding: 0 40rpx;                     /* 左右留出间距 */
+}
+
+/* 顶部logo区域 */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 180rpx;                   /* 距离顶部较远，留出空间 */
+  margin-bottom: 100rpx;
+}
+
+/* logo圆形背景 - 粉色渐变圆圈，里面放💕图标 */
+.logo-circle {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;                   /* 圆形 */
+  background: linear-gradient(135deg, #FF6B8A 0%, #FF8E9E 100%);  /* 主题粉色渐变 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 138, 0.3);  /* 粉色阴影，增加立体感 */
+  margin-bottom: 30rpx;
+}
+
+/* logo图标 - 💕 的大小 */
+.logo-icon {
+  font-size: 72rpx;
+}
+
+/* 应用名称"心动缘" */
+.app-name {
+  font-size: 48rpx;
+  font-weight: 700;                     /* 粗体 */
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+/* 宣传语 */
+.app-slogan {
+  font-size: 26rpx;
+  color: #999;                          /* 浅灰色 */
+}
+
+/* 登录区域容器 */
+.login-section {
+  width: 100%;
+}
+
+/* 登录卡片 - 白色圆角背景 */
+.login-card {
+  padding: 50rpx 30rpx;
+}
+
+/* 登录按钮样式 */
+.login-btn, .phone-btn {
+  width: 100% !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  line-height: 96rpx;
+}
+
+/* 登录按钮与手机按钮之间的间距 */
+.login-btn {
+  margin-bottom: 24rpx !important;
+}
+
+/* 按钮内的图标 */
+.btn-icon {
+  margin-right: 12rpx;
+  font-size: 36rpx;
+}
+
+/* 协议区域 */
+.agreement {
+  margin-top: 30rpx;
+  padding: 0 10rpx;
+}
+
+/* 协议文字行 - 让复选框和文字在同一行 */
+.agreement-label {
+  display: flex;
+  flex-wrap: wrap;                      /* 允许换行，防止屏幕太窄时溢出 */
+  align-items: center;
+}
+
+/* 协议普通文字 */
+.agreement-text {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 36rpx;
+  margin-left: 4rpx;
+  margin-right: 4rpx;
+}
+
+/* 协议中的可点击链接（用户协议、隐私政策） */
+.link {
+  color: #FF6B8A;                       /* 主题粉色 */
+  font-size: 24rpx;
+}
+
+/* 底部提示 - 固定在页面底部 */
+.login-footer {
+  position: fixed;                      /* 固定定位，不随页面滚动 */
+  bottom: 80rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+/* 底部提示文字 */
+.footer-text {
+  font-size: 22rpx;
+  color: #ccc;                          /* 很浅的灰色，不抢眼 */
+}

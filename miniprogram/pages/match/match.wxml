@@ -1,0 +1,54 @@
+<!--
+  匹配页 (pages/match/match.wxml)
+  显示互相匹配的用户列表，点击进入聊天
+-->
+
+<view class="match-container">
+
+  <!-- 标题 -->
+  <view class="section-header">
+    <text class="section-title">互相喜欢</text>
+    <text class="section-count" wx:if="{{matchList.length > 0}}">{{matchList.length}} 人</text>
+  </view>
+
+  <!-- 匹配列表 -->
+  <view class="match-list" wx:if="{{!loading && matchList.length > 0}}">
+    <view
+      class="match-item card"
+      wx:for="{{matchList}}"
+      wx:key="openid"
+      bindtap="openChat"
+      data-openid="{{item.openid}}"
+      data-name="{{item.nickName}}"
+    >
+      <image
+        class="match-avatar"
+        src="{{item.avatarUrl || '/images/default_avatar.png'}}"
+        mode="aspectFill"
+      />
+      <view class="match-info">
+        <view class="match-name-row">
+          <text class="match-name">{{item.nickName}}</text>
+          <text class="match-age {{item.gender === 2 ? 'female' : 'male'}}" wx:if="{{item.age}}">{{item.age}}岁</text>
+        </view>
+        <text class="match-city" wx:if="{{item.city}}">{{item.city}}</text>
+      </view>
+      <view class="match-chat-icon">
+        <text>💬</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && matchList.length === 0}}">
+    <text class="empty-icon">💕</text>
+    <text class="empty-text">还没有匹配</text>
+    <text class="empty-hint">去首页喜欢更多人吧</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+</view>

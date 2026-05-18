@@ -1,0 +1,217 @@
+/* 聊天页样式 (pages/chat/chat.wxss) */
+
+/* ============ 会话列表模式 ============ */
+
+.chat-container {
+  padding-bottom: 120rpx;
+}
+
+.section-header {
+  padding: 30rpx 30rpx 10rpx;
+}
+
+.section-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 会话列表 */
+.conv-list {
+  padding: 0 20rpx;
+}
+
+.conv-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  margin: 12rpx 0;
+}
+
+.conv-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.conv-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.conv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.conv-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.conv-time {
+  font-size: 24rpx;
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+.conv-last-msg {
+  font-size: 28rpx;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 未读徽章 */
+.conv-badge {
+  background: #FF6B8A;
+  border-radius: 20rpx;
+  padding: 2rpx 12rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #fff;
+}
+
+/* ============ 聊天模式 ============ */
+
+.chat-room {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 消息列表区域 */
+.msg-list {
+  flex: 1;
+  padding: 20rpx 20rpx 0;
+  overflow-y: auto;
+}
+
+/* 消息行 */
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+/* 对方消息：左对齐 */
+.msg-row.msg-other {
+  justify-content: flex-start;
+}
+
+/* 自己消息：右对齐 */
+.msg-row.msg-self {
+  justify-content: flex-end;
+}
+
+/* 头像（仅对方消息显示） */
+.msg-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 气泡 */
+.msg-bubble {
+  max-width: 70%;
+  padding: 20rpx 28rpx;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 对方气泡：灰色 */
+.bubble-other {
+  background: #fff;
+  color: #333;
+  border-top-left-radius: 4rpx;
+}
+
+/* 自己气泡：粉色 */
+.bubble-self {
+  background: #FF6B8A;
+  color: #fff;
+  border-top-right-radius: 4rpx;
+}
+
+/* ============ 底部输入栏 ============ */
+
+.input-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: #f7f7f7;
+  border-top: 1rpx solid #eee;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.msg-input {
+  flex: 1;
+  background: #fff;
+  border-radius: 36rpx;
+  padding: 16rpx 28rpx;
+  font-size: 30rpx;
+}
+
+.send-btn {
+  margin-left: 16rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 36rpx;
+  background: #ddd;
+  color: #999;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.send-btn.send-active {
+  background: #FF6B8A;
+  color: #fff;
+}
+
+/* ============ 公共 ============ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 30rpx;
+}

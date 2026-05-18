@@ -1,0 +1,97 @@
+/**
+ * ============================================
+ * 全局样式 (app.wxss)
+ * ============================================
+ * 
+ * 所有页面共享的样式，类似于网页中的全局CSS。
+ * 页面自己的 .wxss 文件可以覆盖这里的样式。
+ * 
+ * 包含：
+ * - 页面基础样式（字体、背景色、字号）
+ * - 主题色工具类（.theme-primary 等）
+ * - 通用按钮样式（.btn-primary, .btn-outline）
+ * - 通用卡片样式（.card）
+ * - 安全区域底部间距（.safe-bottom）
+ */
+
+/* ========== 页面基础样式 ========== */
+
+/* 
+  page 选择器对应整个页面容器
+  类似于网页中的 body
+*/
+page {
+  background-color: #F5F5F5;         /* 全局浅灰背景 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;  /* 系统默认字体栈 */
+  color: #333;                       /* 默认文字颜色 */
+  font-size: 28rpx;                  /* 默认字号（约14px） */
+  box-sizing: border-box;            /* border和padding不增加元素尺寸 */
+}
+
+/* ========== 主题色工具类 ========== */
+
+/* 主题粉色文字 */
+.theme-primary { color: #FF6B8A; }
+
+/* 主题粉色背景 */
+.theme-bg { background-color: #FF6B8A; }
+
+/* 主题浅粉背景（用于标签、选中态等） */
+.theme-light { background-color: #FFF0F3; }
+
+/* ========== 通用按钮 ========== */
+
+/* 主要按钮 - 粉色渐变，用于核心操作（如"登录"、"保存"） */
+.btn-primary {
+  background: linear-gradient(135deg, #FF6B8A 0%, #FF8E9E 100%);  /* 粉色渐变 */
+  color: #fff;
+  border-radius: 50rpx;              /* 大圆角 = 胶囊形状 */
+  padding: 24rpx 60rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 138, 0.3);  /* 粉色阴影 */
+}
+
+/* 
+  微信小程序的 button 组件默认有边框
+  ::after 伪元素用于清除默认边框
+*/
+.btn-primary::after {
+  border: none;
+}
+
+/* 描边按钮 - 粉色边框无填充，用于次要操作 */
+.btn-outline {
+  background: transparent;            /* 透明背景 */
+  color: #FF6B8A;                    /* 粉色文字 */
+  border: 2rpx solid #FF6B8A;       /* 粉色边框 */
+  border-radius: 50rpx;
+  padding: 22rpx 58rpx;
+  font-size: 32rpx;
+}
+
+/* ========== 通用卡片 ========== */
+
+/* 
+  白色圆角卡片，带轻微阴影
+  在首页用户卡片、登录卡片等处复用
+*/
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);  /* 非常浅的阴影 */
+}
+
+/* ========== 安全区域 ========== */
+
+/* 
+  适配 iPhone 底部横条（Home Indicator）
+  env(safe-area-inset-bottom) 获取底部安全区域高度
+  防止底部内容被横条遮挡
+*/
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

@@ -1,0 +1,123 @@
+<!--
+  ============================================
+  首页推荐列表 (pages/index/index.wxml)
+  ============================================
+  
+  页面结构：
+  1. 搜索栏（顶部）
+  2. 推荐卡片列表（主体）
+  3. 空状态/加载中提示
+-->
+
+<view class="index-container">
+
+  <!-- ===== 搜索栏 ===== -->
+  <!-- 点击搜索栏触发 goSearch 方法（目前功能未实现） -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="goSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索心仪的对象...</text>
+    </view>
+  </view>
+
+  <!-- ===== 推荐卡片列表 ===== -->
+  <view class="recommend-section">
+    <!-- 区域标题 + "换一批"按钮 -->
+    <view class="section-header">
+      <text class="section-title">今日推荐</text>
+      <!-- 点击"换一批"调用 refreshList 方法，重新加载推荐数据 -->
+      <text class="section-more" bindtap="refreshList">换一批</text>
+    </view>
+
+    <!-- 
+      用户卡片列表
+      wx:for="{{recommendList}}" → 遍历推荐列表数组
+      wx:key="openid" → 每个卡片的唯一标识，提升渲染性能
+      每一项用 item 访问，如 item.nickName、item.age
+    -->
+    <view class="card-list">
+      <!--
+        用户卡片
+        - bindtap="viewDetail": 点击整个卡片查看详情
+        - data-openid: 把openid传给事件处理函数
+      -->
+      <view 
+        class="user-card card" 
+        wx:for="{{recommendList}}" 
+        wx:key="openid" 
+        bindtap="viewDetail"
+        data-openid="{{item.openid}}"
+      >
+        <!-- 用户头像 -->
+        <!--
+          用户头像
+          - 没有头像时用默认图 /images/default_avatar.png
+          - mode="aspectFill": 图片裁剪模式，保持比例填满
+        -->
+        <image 
+          class="user-avatar" 
+          src="{{item.avatarUrl || '/images/default_avatar.png'}}"
+          mode="aspectFill"
+        />
+
+        <!-- 用户信息区域 -->
+        <view class="user-info">
+          <!-- 第一行：昵称 + 年龄 -->
+          <view class="user-name-row">
+            <text class="user-name">{{item.nickName}}</text>
+            <!-- 
+              年龄标签：根据性别显示不同颜色
+              {{item.gender === 2 ? 'female' : 'male'}} 
+              gender=2(女) → 粉色背景
+              gender=1(男) → 蓝色背景
+            -->
+            <text class="user-age {{item.gender === 2 ? 'female' : 'male'}}">{{item.age}}岁</text>
+          </view>
+          <!-- 第二行：城市 · 职业 -->
+          <text class="user-desc">{{item.city}} · {{item.occupation}}</text>
+          <!-- 第三行：兴趣标签列表 -->
+          <view class="user-tags" wx:if="{{item.tags}}">
+            <!-- 
+              wx:for-item="tag" → 内层循环的变量名改为 tag（避免和外层的 item 冲突）
+              wx:key="*this" → 数组元素是字符串时用 *this 作为key
+            -->
+            <text 
+              class="tag" 
+              wx:for="{{item.tags}}" 
+              wx:for-item="tag" 
+              wx:key="*this"
+            >{{tag}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮：不喜欢 / 喜欢 -->
+        <!-- 
+          catchtap 和 bindtap 的区别：
+          - bindtap: 事件会冒泡（先触发按钮事件，再触发父元素的viewDetail）
+          - catchtap: 阻止冒泡（只触发按钮事件，不会触发卡片的viewDetail）
+          这里用 catchtap 是因为点击按钮只想执行喜欢/不喜欢，不想跳到详情页
+        -->
+        <view class="action-btns">
+          <view class="dislike-btn" catchtap="onDislike" data-openid="{{item.openid}}">
+            <text>✕</text>
+          </view>
+          <view class="like-btn" catchtap="onLike" data-openid="{{item.openid}}">
+            <text>❤️</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 空状态：列表为空时显示 ===== -->
+    <view class="empty-state" wx:if="{{!loading && recommendList.length === 0}}">
+      <text class="empty-icon">💕</text>
+      <text class="empty-text">暂无推荐，稍后再来看看吧</text>
+    </view>
+    
+    <!-- ===== 加载中：数据正在加载时显示 ===== -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+</view>

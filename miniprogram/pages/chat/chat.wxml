@@ -1,0 +1,101 @@
+<!--
+  聊天页 (pages/chat/chat.wxml)
+  双模式：TabBar进入→会话列表，带参数→具体聊天
+-->
+
+<!-- ============ 会话列表模式 ============ -->
+<view class="chat-container" wx:if="{{mode === 'conversations'}}">
+
+  <view class="section-header">
+    <text class="section-title">消息</text>
+  </view>
+
+  <!-- 会话列表 -->
+  <view class="conv-list" wx:if="{{!loading && conversations.length > 0}}">
+    <view
+      class="conv-item card"
+      wx:for="{{conversations}}"
+      wx:key="openid"
+      bindtap="openConversation"
+      data-openid="{{item.openid}}"
+      data-name="{{item.nickName}}"
+    >
+      <image
+        class="conv-avatar"
+        src="{{item.avatarUrl || '/images/default_avatar.png'}}"
+        mode="aspectFill"
+      />
+      <view class="conv-info">
+        <view class="conv-top">
+          <text class="conv-name">{{item.nickName}}</text>
+          <text class="conv-time">{{item.last_time}}</text>
+        </view>
+        <text class="conv-last-msg">{{item.last_message || '暂无消息'}}</text>
+      </view>
+      <view class="conv-badge" wx:if="{{item.unread > 0}}">
+        <text class="badge-text">{{item.unread > 99 ? '99+' : item.unread}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && conversations.length === 0}}">
+    <text class="empty-icon">💬</text>
+    <text class="empty-text">暂无会话</text>
+    <text class="empty-hint">匹配后即可开始聊天</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+</view>
+
+<!-- ============ 聊天模式 ============ -->
+<view class="chat-room" wx:if="{{mode === 'chat'}}">
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="msg-list"
+    scroll-y
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+  >
+    <view
+      class="msg-row {{item.from_openid === myOpenid ? 'msg-self' : 'msg-other'}}"
+      wx:for="{{messages}}"
+      wx:key="index"
+      id="msg-{{index}}"
+    >
+      <!-- 对方消息：左侧头像 -->
+      <image
+        class="msg-avatar"
+        src="{{item.from_openid === myOpenid ? '' : (item.avatarUrl || '/images/default_avatar.png')}}"
+        wx:if="{{item.from_openid !== myOpenid}}"
+        mode="aspectFill"
+      />
+      <view class="msg-bubble {{item.from_openid === myOpenid ? 'bubble-self' : 'bubble-other'}}">
+        <text>{{item.content}}</text>
+      </view>
+    </view>
+    <!-- 底部锚点，用于自动滚动 -->
+    <view id="msg-bottom"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar safe-bottom">
+    <input
+      class="msg-input"
+      value="{{inputText}}"
+      placeholder="输入消息..."
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <view class="send-btn {{inputText.trim() ? 'send-active' : ''}}" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+
+</view>
